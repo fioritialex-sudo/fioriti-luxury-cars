@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fioriti Luxury Cars</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="../index.html" class="logo">
+        FIORITI LUXURY CARS
+    </a>
+
+    <nav class="menu">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#flotta">Flotta</a>
+        <a href="../index.html#chi-siamo">Chi siamo</a>
+        <a href="../index.html#contatti">Contatti</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+    <section class="car-detail">
+
+        <div class="car-detail-image">
+
+            <img
+                id="car-image"
+                src=""
+                alt=""
+            >
+
+        </div>
+
+
+        <div class="car-detail-info">
+
+            <p
+                class="eyebrow"
+                id="car-brand">
+            </p>
+
+            <h1 id="car-model"></h1>
+
+            <p
+                class="car-description"
+                id="car-description">
+            </p>
+
+
+            <div class="car-specs">
+
+                <div>
+                    <span>Categoria</span>
+                    <strong id="car-category"></strong>
+                </div>
+
+                <div>
+                    <span>Modello</span>
+                    <strong id="car-model-spec"></strong>
+                </div>
+
+                <div>
+                    <span>Disponibilità</span>
+                    <strong id="car-availability"></strong>
+                </div>
+
+            </div>
+
+
+            <a
+    href="#"
+    id="whatsapp-request"
+    class="hero-button"
+>
+    Richiedi questa vettura
+</a>
+
+        </div>
+
+    </section>
+
+
+    <section class="car-gallery">
+
+        <p class="eyebrow">
+            GALLERIA
+        </p>
+
+        <h2>
+            Scopri ogni dettaglio.
+        </h2>
+
+        <div
+            class="gallery-grid"
+            id="car-gallery">
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 Fioriti Luxury Cars
+    </p>
+
+</footer>
+
+
+<div
+    class="lightbox"
+    id="lightbox"
+    aria-hidden="true">
+
+    <button
+        class="lightbox-close"
+        type="button"
+        aria-label="Chiudi">
+        ×
+    </button>
+
+    <button
+        class="lightbox-prev"
+        type="button"
+        aria-label="Immagine precedente">
+        ‹
+    </button>
+
+    <img
+        id="lightbox-image"
+        src=""
+        alt=""
+    >
+
+    <button
+        class="lightbox-next"
+        type="button"
+        aria-label="Immagine successiva">
+        ›
+    </button>
+
+</div>
+
+
+<script src="car.js"></script>
+
+
+<script>
+
+const params = new URLSearchParams(location.search);
+
+const carId = params.get('car');
+
+const car = cars[carId];
+
+
+if (!car) {
+
+    document.body.innerHTML = `
+        <main style="
+            padding:160px 40px;
+            text-align:center;
+        ">
+            <h1>Vettura non trovata</h1>
+
+            <p>
+                La vettura richiesta non è disponibile.
+            </p>
+
+            <a href="../index.html#flotta">
+                Torna alla flotta
+            </a>
+        </main>
+    `;
+
+} else {
+
+    document.title =
+        `${car.brand} ${car.model} | Fioriti Luxury Cars`;
+
+
+    document.getElementById('car-brand').textContent =
+        car.brand;
+
+
+    document.getElementById('car-model').textContent =
+        car.model;
+
+
+    document.getElementById('car-description').textContent =
+        car.description;
+
+
+    document.getElementById('car-category').textContent =
+        car.category;
+
+
+    document.getElementById('car-model-spec').textContent =
+        car.model;
+
+
+    document.getElementById('car-availability').textContent =
+        car.availability;
+
+
+    const main =
+        document.getElementById('car-image');
+
+
+    main.src =
+        car.image;
+
+
+    main.alt =
+        `${car.brand} ${car.model}`;
+
+
+    const gallery =
+        document.getElementById('car-gallery');
+
+
+    const oldStyleIds = new Set([
+        'ferrari-296',
+        'lamborghini-huracan-evo'
+    ]);
+
+
+    car.gallery.forEach(file => {
+
+        const img =
+            document.createElement('img');
+
+
+        img.src =
+            `../assets/cars/${carId}/${
+                oldStyleIds.has(carId)
+                    ? 'images/'
+                    : ''
+            }${file}`;
+
+
+        img.alt =
+            `${car.brand} ${car.model}`;
+
+
+        img.loading = 'lazy';
+
+
+        img.addEventListener('click', () => {
+
+            document.getElementById(
+                'lightbox-image'
+            ).src = img.src;
+
+
+            document.getElementById(
+                'lightbox-image'
+            ).alt = img.alt;
+
+
+            document.getElementById(
+                'lightbox'
+            ).classList.add('is-open');
+
+
+            document.getElementById(
+                'lightbox'
+            ).setAttribute(
+                'aria-hidden',
+                'false'
+            );
+
+        });
+
+
+        gallery.appendChild(img);
+
+    });
+
+}
+
+
+const lb = document.getElementById('lightbox');
+
+const lightboxImage =
+    document.getElementById('lightbox-image');
+
+const closeButton =
+    document.querySelector('.lightbox-close');
+
+const prevButton =
+    document.querySelector('.lightbox-prev');
+
+const nextButton =
+    document.querySelector('.lightbox-next');
+
+let currentImage = 0;
+
+
+function getGalleryImages() {
+    return Array.from(
+        document.querySelectorAll('#car-gallery img')
+    );
+}
+
+
+function updateLightbox() {
+
+    const images = getGalleryImages();
+
+    if (!images.length) return;
+
+    const image = images[currentImage];
+
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+
+}
+
+
+function openLightbox(index) {
+
+    const images = getGalleryImages();
+
+    if (!images.length) return;
+
+    currentImage = index;
+
+    updateLightbox();
+
+    lb.classList.add('is-open');
+
+    lb.setAttribute(
+        'aria-hidden',
+        'false'
+    );
+
+}
+
+
+function closeLightbox() {
+
+    lb.classList.remove('is-open');
+
+    lb.setAttribute(
+        'aria-hidden',
+        'true'
+    );
+
+}
+
+
+function nextImage() {
+
+    const images = getGalleryImages();
+
+    if (!images.length) return;
+
+    currentImage =
+        (currentImage + 1) % images.length;
+
+    updateLightbox();
+
+}
+
+
+function previousImage() {
+
+    const images = getGalleryImages();
+
+    if (!images.length) return;
+
+    currentImage =
+        (currentImage - 1 + images.length)
+        % images.length;
+
+    updateLightbox();
+
+}
+
+
+document
+    .querySelectorAll('#car-gallery img')
+    .forEach((img, index) => {
+
+        img.addEventListener(
+            'click',
+            () => openLightbox(index)
+        );
+
+    });
+
+
+closeButton.addEventListener(
+    'click',
+    closeLightbox
+);
+
+
+prevButton.addEventListener(
+    'click',
+    previousImage
+);
+
+
+nextButton.addEventListener(
+    'click',
+    nextImage
+);
+
+
+lb.addEventListener(
+    'click',
+    event => {
+
+        if (event.target === lb) {
+            closeLightbox();
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    'keydown',
+    event => {
+
+        if (!lb.classList.contains('is-open')) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            closeLightbox();
+        }
+
+        if (event.key === 'ArrowRight') {
+            nextImage();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            previousImage();
+        }
+
+    }
+);
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const whatsappButton = document.getElementById("whatsapp-request");
+
+    if (!whatsappButton) return;
+
+    whatsappButton.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        // Recupera automaticamente il nome della vettura
+        const carTitle = document.querySelector(".car-detail-info h1");
+
+        const carName = carTitle
+            ? carTitle.textContent.trim()
+            : "questa vettura";
+
+        // Numero WhatsApp Fioriti Luxury Cars
+        const phoneNumber = "393398546684";
+
+        // Messaggio precompilato
+        const message =
+            "Buongiorno, sono interessato alla vettura " +
+            carName +
+            ". che ho visto sul sito Fioriti Luxury Cars."+
+            "Vorrei ricevere informazioni sulla disponibilità, sul prezzo e sulle condizioni del noleggio.";
+
+        // Apertura WhatsApp
+        const whatsappUrl =
+            "https://wa.me/" +
+            phoneNumber +
+            "?text=" +
+            encodeURIComponent(message);
+
+        window.open(whatsappUrl, "_blank");
+
+    });
+
+});
+</script>
+</body>
+</html>
