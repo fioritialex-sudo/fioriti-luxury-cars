@@ -2468,3 +2468,7 @@
     font-size: 12px !important;
   }
 }
+/* Rimuove la freccia dalle card della flotta */
+.fleet-card-arrow {
+    display: none !important;
+}
