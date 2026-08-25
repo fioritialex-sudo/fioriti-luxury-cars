@@ -2474,3 +2474,8 @@
     display: none !important;
     content: none !important;
 }
+.fleet-card-arrow {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
