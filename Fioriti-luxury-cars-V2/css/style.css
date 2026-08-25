@@ -2468,7 +2468,9 @@
     font-size: 12px !important;
   }
 }
-/* Rimuove la freccia dalle card della flotta */
-.fleet-card-arrow {
+/* Rimuove definitivamente la freccia blu dalle card */
+.fleet-card .arrow,
+.fleet-card a::after {
     display: none !important;
+    content: none !important;
 }
